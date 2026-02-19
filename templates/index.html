@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+    <div class="loader-box">
+        <div class="spinner"></div>
+        <h2>LOADING CREATENEX</h2>
+    </div>
+</div>
+
+<!-- LOGO -->
+<img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+
+<div class="container">
+
+<h2>Daily Task Tracker</h2>
+
+<form id="taskForm">
+
+<input type="text" name="name" placeholder="Employee Name" required>
+
+<input type="date" name="date" required>
+
+<label>Start Time</label>
+<input type="time" name="start" required>
+
+<label>End Time</label>
+<input type="time" name="end" required>
+
+<input type="number" step="0.1" name="hours" placeholder="Total Hours Worked" required>
+
+<textarea name="task" placeholder="Task Completed" required></textarea>
+
+<button type="submit">Submit ➤</button>
+
+</form>
+
+</div>
+
+<script>
+
+window.onload = function () {
+    document.getElementById("loading-screen").style.display = "none";
+};
+
+document.getElementById("taskForm").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    document.getElementById("loading-screen").style.display = "flex";
+
+    const formData = {
+        name: this.name.value,
+        date: this.date.value,
+        start: this.start.value,
+        end: this.end.value,
+        hours: this.hours.value,
+        task: this.task.value
+    };
+
+    try {
+
+        const response = await fetch("/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        alert(result.message);
+
+        document.getElementById("loading-screen").style.display = "none";
+
+        this.reset();
+
+    } catch (error) {
+
+        alert("Server Error!");
+        document.getElementById("loading-screen").style.display = "none";
+
+    }
+
+});
+</script>
+
+
+</body>
+</html>
